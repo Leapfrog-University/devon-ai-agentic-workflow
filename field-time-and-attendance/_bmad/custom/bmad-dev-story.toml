@@ -1,0 +1,5 @@
+[workflow]
+persistent_facts = [
+  "GIT BRANCH POLICY — enforced at story start: When a story key is identified and Step 4 (mark in-progress) is reached, you MUST create or checkout the feature branch BEFORE writing any code. Run in sequence: (1) git checkout master && git pull origin master; (2) git checkout -b feature/story-{story_key} (where {story_key} is the full sprint-status key, e.g. '0-2-initialize-nestjs-backend-with-multi-tenancy-foundation'); (3) if the branch already exists, use git checkout feature/story-{story_key} instead. Confirm the branch is active and report it to the user before proceeding.",
+  "JIRA SYNC POLICY — enforced at story start: After sprint-status.yaml is updated to in-progress in Step 4, run bash .claude/skills/bmad-jira-sync/run.sh --sync-to-jira to push the status change to JIRA. If JIRA credentials are not configured or the sync fails, log it in the Dev Agent Record debug section and continue — do NOT block story implementation.",
+]

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  ci:
+    name: Lint, Type-check & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node + PNPM + install deps
+        uses: ./.github/actions/setup-node-pnpm-install
+
+      - name: Run lint
+        run: pnpm run lint
+
+      - name: Run type-check
+        run: pnpm run type-check
+
+      - name: Run tests
+        run: pnpm run test

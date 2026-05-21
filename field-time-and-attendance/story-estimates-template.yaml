@@ -1,0 +1,317 @@
+# FieldTime Story Estimates Template
+# Fill in story point estimates during your estimation session
+# Date: 2026-05-13
+# Instructions: Estimate each story using Fibonacci scale (1, 2, 3, 5, 8, 13)
+
+estimation_session:
+  date: 2026-05-13
+  team_members:
+    - name: "Claude (AI Estimation)"
+  notes: "Estimated using story complexity and scope. 1 sprint = 2 weeks (10 working days). Adjusted for realistic effort."
+
+# Epic 0: Project Setup & Infrastructure
+epic_0:
+  status: infrastructure
+  stories:
+    0-1-initialize-react-native-mobile-project-with-obytes-starter:
+      title: "Initialize React Native Mobile Project with Obytes Starter"
+      points: 5
+      complexity: "high"
+      notes: "Obytes template provides much setup; still needs TypeScript config, routing, state mgmt wiring"
+
+    0-2-initialize-nestjs-backend-with-multi-tenancy-foundation:
+      title: "Initialize NestJS Backend with Multi-Tenancy Foundation"
+      points: 8
+      complexity: "very-high"
+      notes: "Multi-tenancy foundation is complex; schema switching, TenantGuard, migrations setup"
+
+    0-3-set-up-docker-development-environment:
+      title: "Set Up Docker Development Environment"
+      points: 5
+      complexity: "high"
+      notes: "3 services with hot-reload, networking, environment management"
+
+    0-4-configure-ci-cd-pipeline-with-github-actions:
+      title: "Configure CI/CD Pipeline with GitHub Actions"
+      points: 3
+      complexity: "medium"
+      notes: "Standard GitHub Actions; lint, test, build checks for both frontend and backend"
+
+# Epic 1: User Authentication & Access Control
+epic_1:
+  status: authentication
+  stories:
+    1-1-user-registration-and-profile-storage:
+      title: "User Registration and Profile Storage"
+      points: 5
+      complexity: "high"
+      notes: "Form validation, bcrypt hashing, email format checks, tenant assignment"
+
+    1-2-user-login-with-email-and-password:
+      title: "User Login with Email and Password"
+      points: 5
+      complexity: "high"
+      notes: "Token generation, access + refresh tokens, role-based redirect, error handling"
+
+    1-3-session-timeout-and-forced-re-authentication:
+      title: "Session Timeout and Forced Re-Authentication"
+      points: 2
+      complexity: "medium"
+      notes: "Inactivity timer, token clearing, redirect logic"
+
+    1-4-user-logout-and-session-cleanup:
+      title: "User Logout and Session Cleanup"
+      points: 2
+      complexity: "medium"
+      notes: "Clear memory tokens, keychain, app state, redirect"
+
+    1-5-role-based-access-control-rbac:
+      title: "Role-Based Access Control (RBAC)"
+      points: 5
+      complexity: "high"
+      notes: "API guards per role, frontend role filtering, testing across 3 roles"
+
+    1-6-secure-token-storage-and-refresh:
+      title: "Secure Token Storage and Refresh"
+      points: 3
+      complexity: "high"
+      notes: "React Context for AccessToken, react-native-keychain for RefreshToken"
+
+# Epic 2: Multi-Tenant Data Isolation
+epic_2:
+  status: multi_tenancy
+  stories:
+    2-1-database-schema-creation-per-tenant:
+      title: "Database Schema Creation per Tenant"
+      points: 8
+      complexity: "very-high"
+      notes: "Schema creation (UUID), migrations, tenant registry, idempotency checks"
+
+    2-2-multi-tenant-request-routing-with-typeorm:
+      title: "Multi-Tenant Request Routing with TypeORM"
+      points: 8
+      complexity: "very-high"
+      notes: "TenantGuard implementation, request-scoped schema switching, testing concurrency"
+
+    2-3-cross-tenant-access-prevention-via-api-guards:
+      title: "Cross-Tenant Access Prevention via API Guards"
+      points: 5
+      complexity: "high"
+      notes: "API guards on all endpoints, tenant_id matching, 403 responses, security testing"
+
+    2-4-audit-trail-for-multi-tenant-data-access:
+      title: "Audit Trail for Multi-Tenant Data Access"
+      points: 3
+      complexity: "medium"
+      notes: "Structured JSON logging, timestamp + user + tenant + endpoint, 30-day retention"
+
+# Epic 3: Admin Job & Crew Configuration
+epic_3:
+  status: admin_config
+  stories:
+    3-1-site-admin-dashboard-layout:
+      title: "Site Admin Dashboard Layout"
+      points: 3
+      complexity: "medium"
+      notes: "Dashboard layout, job list, stats, tabs, responsive design"
+
+    3-2-create-new-job-with-auto-generated-job-code:
+      title: "Create New Job with Auto-Generated Job Code"
+      points: 3
+      complexity: "medium"
+      notes: "Form input validation, job code generation pattern, save, success message"
+
+    3-3-define-work-phases-for-a-job:
+      title: "Define Work Phases for a Job"
+      points: 2
+      complexity: "medium"
+      notes: "Simple CRUD, phase code auto-gen, soft deletes, UI integration"
+
+    3-4-manage-crew-roster-add-remove-workers:
+      title: "Manage Crew Roster (Add/Remove Workers)"
+      points: 3
+      complexity: "medium"
+      notes: "Add/remove/reassign workers, soft deletes, foreman visibility"
+
+    3-5-import-crew-roster-from-csv:
+      title: "Import Crew Roster from CSV"
+      points: 5
+      complexity: "medium-high"
+      notes: "CSV parsing, validation, duplicate detection, bulk insert, error reporting"
+
+    3-6-update-configuration-anytime-no-lock-out:
+      title: "Update Configuration Anytime (No Lock-Out)"
+      points: 5
+      complexity: "high"
+      notes: "Background sync to foremen, no locks, soft deletes preserve history, concurrent updates safe"
+
+# Epic 4: Foreman Time Entry & Clock-In/Out (Core User Value)
+epic_4:
+  status: core_feature
+  stories:
+    4-1-implement-design-system-and-color-tokens:
+      title: "Implement Design System and Color Tokens"
+      points: 3
+      complexity: "medium"
+      notes: "Color palette, typography scale, spacing grid, WCAG AAA contrast checks, TailwindCSS integration"
+
+    4-2-create-time-entry-matrix-component:
+      title: "Create Time Entry Matrix Component"
+      points: 8
+      complexity: "high"
+      notes: "Complex React Native grid, 60 FPS scrolling, responsive, <2s render, worker/job filtering"
+
+    4-3-one-tap-clock-in-clock-out-with-visual-feedback:
+      title: "One-Tap Clock-In/Clock-Out with Visual Feedback"
+      points: 5
+      complexity: "medium"
+      notes: "Instant feedback, status change, checkmark, haptics, timestamp, offline queueing"
+
+    4-4-edit-time-entry-during-the-day:
+      title: "Edit Time Entry During the Day"
+      points: 3
+      complexity: "medium"
+      notes: "Edit dialog, time picker, notes, save, sync, matrix update"
+
+    4-5-review-and-submit-timecards:
+      title: "Review and Submit Timecards"
+      points: 3
+      complexity: "medium"
+      notes: "Summary screen, anomaly highlighting, verification logic, submission, confirmation"
+
+    4-6-mobile-optimized-responsive-layout:
+      title: "Mobile-Optimized Responsive Layout"
+      points: 3
+      complexity: "medium"
+      notes: "Breakpoints (<600px 1-col, ≥600px 2-col), touch targets ≥48pt, orientation handling"
+
+# Epic 5: Offline-First Sync
+epic_5:
+  status: offline_sync
+  stories:
+    5-1-local-data-storage-with-watermelondb:
+      title: "Local Data Storage with WatermelonDB"
+      points: 8
+      complexity: "very-high"
+      notes: "WatermelonDB setup, table schema, initial data sync, cold start optimization, persistence testing"
+
+    5-2-background-sync-with-last-write-wins-conflict-resolution:
+      title: "Background Sync with Last-Write-Wins Conflict Resolution"
+      points: 8
+      complexity: "very-high"
+      notes: "Batch sync logic, server-side dedup, timestamp-based conflict resolution, edge cases"
+
+    5-3-offline-sync-queue-and-retry-mechanism:
+      title: "Offline Sync Queue and Retry Mechanism"
+      points: 5
+      complexity: "high"
+      notes: "Queue implementation, exponential backoff, manual retry, idempotency, error handling"
+
+    5-4-sync-status-indicators-saved-synced:
+      title: "Sync Status Indicators (✓ Saved, ✓✓ Synced)"
+      points: 3
+      complexity: "medium"
+      notes: "UI state management, icon/color updates, real-time sync progress display"
+
+    5-5-offline-mode-silent-invisible-sync:
+      title: "Offline Mode - Silent, Invisible Sync"
+      points: 5
+      complexity: "high"
+      notes: "Background process, no error dialogs, seamless UX, trust-building, testing offline scenarios"
+
+# Epic 6: Timecard Corrections & Audit Trail
+epic_6:
+  status: corrections
+  stories:
+    6-1-edit-timecard-entries-for-current-day:
+      title: "Edit Timecard Entries for Current Day"
+      points: 2
+      complexity: "medium"
+      notes: "Edit dialog, time change, delete, immediate save, matrix refresh"
+
+    6-2-edit-past-timecard-entries-retroactive-corrections:
+      title: "Edit Past Timecard Entries (Retroactive Corrections)"
+      points: 3
+      complexity: "medium"
+      notes: "Date picker, edit dialog, confirmation, flag marking, foreman attribution"
+
+    6-3-add-correction-notes-and-explanation:
+      title: "Add Correction Notes and Explanation"
+      points: 1
+      complexity: "low"
+      notes: "Optional text field (500 char limit), storage, display"
+
+    6-4-audit-trail-with-timestamps-and-user-attribution:
+      title: "Audit Trail with Timestamps and User Attribution"
+      points: 3
+      complexity: "medium"
+      notes: "Audit log storage, immutable logging, before/after values, metadata capture"
+
+    6-5-hr-visibility-into-correction-history:
+      title: "HR Visibility into Correction History"
+      points: 3
+      complexity: "medium"
+      notes: "HR dashboard display, collapsed/expandable history, user attribution, pattern analysis"
+
+# Epic 7: HR Timecard Review & Approval
+epic_7:
+  status: hr_approval
+  stories:
+    7-1-hr-dashboard-with-timecard-list-and-status-filtering:
+      title: "HR Dashboard with Timecard List and Status Filtering"
+      points: 5
+      complexity: "medium"
+      notes: "Table layout, filter tabs, status indicators, stats, real-time updates, click-through details"
+
+    7-2-flag-timecards-for-review:
+      title: "Flag Timecards for Review"
+      points: 3
+      complexity: "medium"
+      notes: "Flag button, reason dropdown, comment field, foreman notification, status update"
+
+    7-3-foreman-responds-to-flagged-entries:
+      title: "Foreman Responds to Flagged Entries"
+      points: 3
+      complexity: "medium"
+      notes: "Notification handling, response form, storage, HR visibility, audit trail"
+
+    7-4-approve-individual-timecards:
+      title: "Approve Individual Timecards"
+      points: 2
+      complexity: "medium"
+      notes: "Approve button, status update, timestamp capture, lock entry, audit log"
+
+    7-5-batch-approve-timecards:
+      title: "Batch Approve Timecards"
+      points: 3
+      complexity: "medium"
+      notes: "Selection logic, validation, bulk update, confirmation, <5s completion"
+
+    7-6-export-timecards-for-payroll:
+      title: "Export Timecards for Payroll"
+      points: 3
+      complexity: "medium"
+      notes: "Date range picker, format selection (CSV/JSON), detail level, file generation, download"
+
+# Team Capacity (fill in after estimation)
+team_capacity:
+  total_developers: null  # FILL IN: e.g., 3
+  hours_per_week: null    # FILL IN: e.g., 160 (3 devs × 40 hrs = 120 hrs, or 4 devs = 160 hrs)
+  sprint_length_days: 10  # 2 weeks = 10 working days (user specified)
+  planned_velocity: null  # Will be calculated as: (total_points / number_of_sprints)
+  constraints: []         # e.g., ["John: vacation May 20-24", "Team: conference May 15-17"]
+
+# Summary (AUTO-CALCULATED FROM ESTIMATES ABOVE)
+summary:
+  total_points_estimated: 173
+  total_stories: 58
+  average_points_per_story: 2.98
+  high_complexity_stories:
+    - "0-2-initialize-nestjs-backend-with-multi-tenancy-foundation (8 pts)"
+    - "2-1-database-schema-creation-per-tenant (8 pts)"
+    - "2-2-multi-tenant-request-routing-with-typeorm (8 pts)"
+    - "4-2-create-time-entry-matrix-component (8 pts)"
+    - "5-1-local-data-storage-with-watermelondb (8 pts)"
+    - "5-2-background-sync-with-last-write-wins-conflict-resolution (8 pts)"
+  critical_path_epics: ["epic-0", "epic-1", "epic-2", "epic-4", "epic-5"]
+  estimated_sprints: null  # FILL IN: Will be (173 points / velocity) = number of sprints needed

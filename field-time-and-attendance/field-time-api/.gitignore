@@ -1,0 +1,29 @@
+# compiled output
+/dist
+/node_modules
+
+# logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# coverage
+/coverage
+
+# editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# jest
+jest_*.xml

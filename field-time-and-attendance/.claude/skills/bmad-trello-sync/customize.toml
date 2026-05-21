@@ -1,0 +1,16 @@
+# BMad Trello Sync Skill Customization
+#
+# Override defaults here. Team and user overrides go in:
+# - {project-root}/_bmad/custom/bmad-trello-sync.toml (team)
+# - {project-root}/_bmad/custom/bmad-trello-sync.user.toml (user)
+
+[workflow]
+# No workflow customization needed for this skill
+# It's a simple utility that can be run anytime
+
+activation_steps_prepend = []
+activation_steps_append = []
+
+persistent_facts = []
+
+on_complete = ""

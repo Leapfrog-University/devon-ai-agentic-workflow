@@ -1,0 +1,29 @@
+[skill]
+name = "bmad-jira-sync"
+display_name = "BMad JIRA Sync"
+description = "Sync sprint stories to JIRA board with full details"
+type = "local"
+
+[commands]
+name = "/jira-sync"
+description = "Sync sprint stories to JIRA board"
+
+[[commands.options]]
+flag = "--setup"
+description = "Interactive setup wizard (one-time)"
+
+[[commands.options]]
+flag = "--sync-to-jira"
+description = "Populate JIRA from sprint stories (default)"
+
+[[commands.options]]
+flag = "--sync-from-jira"
+description = "Pull changes from JIRA back to YAML"
+
+[[commands.options]]
+flag = "--sync"
+description = "Bidirectional sync (both directions)"
+
+[[commands.options]]
+flag = "--help"
+description = "Show help message"

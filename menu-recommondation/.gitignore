@@ -1,0 +1,39 @@
+# Mac
+.DS_Store
+
+# Go
+bin/
+pkg/
+*.exe
+*.test
+*.prof
+*.out
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+.env_python
+
+# Environment Variables
+.env
+
+# Visual Studio Code
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+
+# JetBrains / IntelliJ
+.idea/
+
+# Vim
+*.swp
+*.swo
+
+# Data and Logs
+*.log
+data/

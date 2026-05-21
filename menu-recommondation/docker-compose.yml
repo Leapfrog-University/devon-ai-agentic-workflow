@@ -1,0 +1,118 @@
+services:
+
+  # ─── PostgreSQL with pgvector ────────────────────────────────────────────────
+  postgres:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: menudb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin -d menudb" ]
+      interval: 5s
+      retries: 5
+
+  # ─── Golang: Menu Service (MCP Server) ──────────────────────────────────────
+  menu-service:
+    build: ./menu-service
+    ports:
+      - "8081:8081"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: menudb
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ─── Golang: User Service ────────────────────────────────────────────────────
+  user-service:
+    build: ./user-service
+    ports:
+      - "8082:8082"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: menudb
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ─── Golang: Web Search Service ────────────────────────────────────────────
+  web-search-service:
+    build: ./web-search-service
+    ports:
+      - "8083:8083"
+    environment:
+      TAVILY_API_KEY: ${TAVILY_API_KEY}
+
+  # ─── Python: Recommendation Service (MCP Agent) ─────────────────────────────
+  # Production mode: uses AWS Bedrock
+  recommendation-service:
+    build: ./recommendation-service
+    ports:
+      - "8000:8000"
+    environment:
+      MENU_SERVICE_URL: http://menu-service:8081
+      USER_SERVICE_URL: http://user-service:8082
+      SEARCH_SERVICE_URL: http://web-search-service:8083
+      LLM_PROVIDER: bedrock
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+    depends_on:
+      - menu-service
+      - user-service
+    profiles: [ "prod" ]
+
+  # ─── Python: Recommendation Service — LOCAL DEV (Ollama, no AWS needed) ─────
+  recommendation-service-local:
+    build: ./recommendation-service
+    ports:
+      - "8000:8000"
+    environment:
+      MENU_SERVICE_URL: http://menu-service:8081
+      USER_SERVICE_URL: http://user-service:8082
+      SEARCH_SERVICE_URL: http://web-search-service:8083
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
+    depends_on:
+      - menu-service
+      - user-service
+      #- ollama
+    profiles: [ "local" ]
+  # ─── Ollama (local LLM server) ───────────────────────────────────────────────
+  # After first startup run: docker exec <container_id> ollama pull llama3.1
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   profiles: ["local"]
+
+  # ─── Frontend (React / Vite) ────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - menu-service
+      - user-service
+    profiles: [ "local", "prod" ]
+
+volumes:
+  pgdata: #ollama_data:

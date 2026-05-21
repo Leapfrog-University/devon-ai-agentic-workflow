@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "jq -r '.tool_input.command // empty' | { read -r cmd; if [[ \"$cmd\" == git\\ commit* ]]; then plan_file=$(find ai/plans -name 'plan_*.md' -type f 2>/dev/null | head -1); if [ -z \"$plan_file\" ]; then echo '{\"continue\": false, \"stopReason\": \"No plan file found. Create a plan in ai/plans/ before committing.\"}'; else echo '{\"continue\": true}'; fi; fi; }",
+            "statusMessage": "Validating plan file...",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/fetch-trello-task.py)"
+    ]
+  }
+}
